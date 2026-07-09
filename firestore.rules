@@ -1,0 +1,51 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Yönetici kontrolü: firebase-config.js içindeki adminEmails listesindeki
+    // e-postalarla eşleşen, giriş yapmış kullanıcılar
+    function isAdmin() {
+      return request.auth != null
+        && request.auth.token.email in [
+          'zeynoo00802@gmail.com'
+          // Buraya ek yönetici e-postaları ekleyin
+        ];
+    }
+
+    // Blog: herkes yayınlananları okur, sadece admin yazar
+    match /blog_posts/{postId} {
+      allow read: if resource.data.published == true || isAdmin();
+      allow create, update, delete: if isAdmin();
+    }
+
+    // Test modülleri: herkes okur, sadece admin yazar
+    match /assessment_modules/{moduleId} {
+      allow read: if true;
+      allow create, update, delete: if isAdmin();
+    }
+
+    // İletişim mesajları: herkes yazabilir, sadece admin okur
+    match /messages/{messageId} {
+      allow create: if request.resource.data.keys().hasAll(['name', 'email', 'message'])
+        && request.resource.data.name is string
+        && request.resource.data.email is string
+        && request.resource.data.message is string
+        && request.resource.data.name.size() > 0
+        && request.resource.data.message.size() > 0;
+      allow read, update, delete: if isAdmin();
+    }
+
+    // Sertifikalar: herkes okur, sadece admin yazar
+    match /certificates/{certId} {
+      allow read: if true;
+      allow create, update, delete: if isAdmin();
+    }
+
+    // Site profili: herkes okur, sadece admin yazar
+    match /site_profile/{docId} {
+      allow read: if true;
+      allow create, update, delete: if isAdmin();
+    }
+  }
+}

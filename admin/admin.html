@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Yönetim Paneli | Zeyneb Ahmet</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+<!-- GİRİŞ EKRANI -->
+<div id="login-screen" class="login-screen">
+    <div class="login-card">
+        <div class="login-brand">
+            <span class="login-icon">🧠</span>
+            <h1>Yönetim Paneli</h1>
+            <p>Zeyneb Ahmet — Psikoloji Web Sitesi</p>
+        </div>
+
+        <div id="config-warning" class="alert alert-warning" hidden>
+            <strong>Firebase henüz yapılandırılmamış.</strong>
+            <p><code>js/firebase-config.example.js</code> dosyasını <code>js/firebase-config.js</code> olarak kopyalayıp Firebase Console bilgilerinizi girin. Detaylar için <code>FIREBASE-KURULUM.md</code> dosyasına bakın.</p>
+        </div>
+
+        <div id="firebase-status" class="firebase-status" hidden></div>
+
+        <form id="login-form" class="login-form" action="#" method="post" novalidate>
+            <div class="form-group">
+                <label for="login-email">E-posta (Kullanıcı Adı)</label>
+                <input type="email" id="login-email" name="email" placeholder="zeynoo00802@gmail.com" autocomplete="username" required>
+            </div>
+            <div class="form-group">
+                <label for="login-password">Şifre</label>
+                <input type="password" id="login-password" name="password" placeholder="••••••••" autocomplete="current-password" required>
+            </div>
+            <button id="login-btn" class="btn btn-primary" type="submit">Giriş Yap</button>
+        </form>
+
+        <p id="login-success" class="login-success" role="status" hidden></p>
+        <p id="login-error" class="login-error" role="alert" hidden></p>
+        <a href="../index.html" class="back-link">← Siteye Dön</a>
+    </div>
+</div>
+
+<!-- PANEL -->
+<div id="admin-app" class="admin-app" hidden>
+    <aside class="sidebar">
+        <div class="sidebar-brand">
+            <span>🧠</span>
+            <div>
+                <strong>Zeyneb Ahmet</strong>
+                <small>Yönetim Paneli</small>
+            </div>
+        </div>
+
+        <nav class="sidebar-nav">
+            <button class="nav-item active" data-panel="dashboard">
+                <span>📊</span> Dashboard
+            </button>
+            <button class="nav-item" data-panel="blog">
+                <span>📝</span> Blog Yönetimi
+            </button>
+            <button class="nav-item" data-panel="tests">
+                <span>🧠</span> Test Yönetimi
+            </button>
+            <button class="nav-item" data-panel="certificates">
+                <span>🏆</span> Sertifikalar
+            </button>
+            <button class="nav-item" data-panel="messages">
+                <span>📬</span> Gelen Mesajlar
+                <span id="unread-badge" class="badge" hidden>0</span>
+            </button>
+            <button class="nav-item" data-panel="profile">
+                <span>👤</span> Profil Düzenleme
+            </button>
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="user-info">
+                <img id="user-avatar" src="" alt="" width="36" height="36" hidden>
+                <div>
+                    <small id="user-name">—</small>
+                    <small id="user-email" class="user-email">—</small>
+                </div>
+            </div>
+            <button id="logout-btn" class="btn btn-ghost" type="button">Çıkış Yap</button>
+        </div>
+    </aside>
+
+    <main class="admin-main">
+        <header class="admin-header">
+            <h2 id="panel-title">Dashboard</h2>
+            <a href="../index.html" class="btn btn-ghost" target="_blank">Siteyi Görüntüle ↗</a>
+        </header>
+
+        <!-- Dashboard -->
+        <section id="panel-dashboard" class="panel active">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <span class="stat-icon">📝</span>
+                    <div>
+                        <strong id="stat-blog">—</strong>
+                        <small>Blog Yazısı</small>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-icon">🧠</span>
+                    <div>
+                        <strong id="stat-tests">—</strong>
+                        <small>Test Modülü</small>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-icon">📬</span>
+                    <div>
+                        <strong id="stat-messages">—</strong>
+                        <small>Gelen Mesaj</small>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-icon">🏆</span>
+                    <div>
+                        <strong id="stat-certs">—</strong>
+                        <small>Sertifika</small>
+                    </div>
+                </div>
+            </div>
+
+            <div class="info-card">
+                <h3>🚀 Adım Adım İlerleme</h3>
+                <ul class="step-list">
+                    <li class="done"><strong>Adım 1:</strong> Firebase kurulumu ve Google girişi ✅</li>
+                    <li class="done"><strong>Adım 2:</strong> Blog yazılarını Firestore'dan yönetme ✅</li>
+                    <li class="done"><strong>Adım 3:</strong> Test modüllerini yönetme ✅</li>
+                    <li><strong>Adım 4:</strong> Sertifika yükleme</li>
+                    <li><strong>Adım 5:</strong> Gelen mesajları görüntüleme</li>
+                    <li><strong>Adım 6:</strong> Profil bilgilerini düzenleme</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Blog -->
+        <section id="panel-blog" class="panel">
+            <div id="blog-admin" class="blog-admin">
+                <div class="blog-admin-header">
+                    <h3>Blog Yazıları</h3>
+                    <div class="blog-admin-actions">
+                        <button id="blog-seed-btn" type="button" class="btn btn-ghost">Örnek Yazıları Yükle</button>
+                        <button id="blog-new-btn" type="button" class="btn btn-primary">+ Yeni Yazı</button>
+                    </div>
+                </div>
+
+                <div id="blog-toast" class="blog-toast" hidden></div>
+                <div id="blog-list" class="blog-list"></div>
+
+                <div id="blog-editor" class="blog-editor" hidden>
+                    <h4 id="blog-editor-title">Yeni Blog Yazısı</h4>
+                    <form id="blog-form" class="blog-form">
+                        <div class="lang-tabs">
+                            <details open>
+                                <summary>🇹🇷 Türkçe</summary>
+                                <div class="lang-fields">
+                                    <label>Başlık *<input type="text" id="title_tr" required></label>
+                                    <label>Kısa Özet<textarea id="excerpt_tr" rows="2"></textarea></label>
+                                    <label>Alt Başlık (detay)<input type="text" id="meta_tr"></label>
+                                    <label>İçerik<textarea id="body_tr" rows="6" placeholder="Paragraflar arası boş satır bırakın"></textarea></label>
+                                </div>
+                            </details>
+                            <details>
+                                <summary>🇬🇧 English</summary>
+                                <div class="lang-fields">
+                                    <label>Title<input type="text" id="title_en"></label>
+                                    <label>Excerpt<textarea id="excerpt_en" rows="2"></textarea></label>
+                                    <label>Subtitle<input type="text" id="meta_en"></label>
+                                    <label>Content<textarea id="body_en" rows="6"></textarea></label>
+                                </div>
+                            </details>
+                            <details>
+                                <summary>🇸🇦 العربية</summary>
+                                <div class="lang-fields">
+                                    <label>العنوان<input type="text" id="title_ar" dir="rtl"></label>
+                                    <label>ملخص<textarea id="excerpt_ar" rows="2" dir="rtl"></textarea></label>
+                                    <label>العنوان الفرعي<input type="text" id="meta_ar" dir="rtl"></label>
+                                    <label>المحتوى<textarea id="body_ar" rows="6" dir="rtl"></textarea></label>
+                                </div>
+                            </details>
+                        </div>
+                        <label class="blog-published-label">
+                            <input type="checkbox" id="blog-published" checked> Yayınla (sitede görünsün)
+                        </label>
+                        <div class="blog-form-actions">
+                            <button type="button" id="blog-cancel-btn" class="btn btn-ghost">İptal</button>
+                            <button type="submit" id="blog-save-btn" class="btn btn-primary">Kaydet</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tests -->
+        <section id="panel-tests" class="panel">
+            <div id="tests-admin" class="blog-admin">
+                <div class="blog-admin-header">
+                    <h3>Test Modülleri</h3>
+                    <div class="blog-admin-actions">
+                        <button id="tests-seed-btn" type="button" class="btn btn-ghost">Örnek Testleri Yükle</button>
+                        <button id="tests-new-btn" type="button" class="btn btn-primary">+ Yeni Test</button>
+                    </div>
+                </div>
+                <div id="tests-toast" class="blog-toast" hidden></div>
+                <div id="tests-list" class="blog-list"></div>
+                <div id="tests-editor" class="blog-editor" hidden>
+                    <h4 id="tests-editor-title">Yeni Test Modülü</h4>
+                    <form id="test-form" class="blog-form">
+                        <div class="test-meta-grid">
+                            <label>Anahtar (key) *<input type="text" id="test-key" placeholder="uyku" pattern="[a-z0-9_-]+" required></label>
+                            <label>İkon <input type="text" id="test-icon" value="🧠" maxlength="4"></label>
+                            <label>Sıra <input type="number" id="test-order" value="1" min="1"></label>
+                            <label>Değerlendirme tipi
+                                <select id="test-evaluate"></select>
+                            </label>
+                        </div>
+                        <details open><summary>🇹🇷 Türkçe</summary>
+                            <div class="lang-fields">
+                                <label>Menü adı<input type="text" id="test_nav_tr"></label>
+                                <label>Başlık *<input type="text" id="test_title_tr" required></label>
+                                <label>Açıklama<textarea id="test_desc_tr" rows="2"></textarea></label>
+                            </div>
+                        </details>
+                        <details><summary>🇬🇧 English</summary>
+                            <div class="lang-fields">
+                                <label>Menu<input type="text" id="test_nav_en"></label>
+                                <label>Title<input type="text" id="test_title_en"></label>
+                                <label>Description<textarea id="test_desc_en" rows="2"></textarea></label>
+                            </div>
+                        </details>
+                        <details><summary>🇸🇦 العربية</summary>
+                            <div class="lang-fields">
+                                <label>القائمة<input type="text" id="test_nav_ar" dir="rtl"></label>
+                                <label>العنوان<input type="text" id="test_title_ar" dir="rtl"></label>
+                                <label>الوصف<textarea id="test_desc_ar" rows="2" dir="rtl"></textarea></label>
+                            </div>
+                        </details>
+                        <div class="test-fields-section">
+                            <div class="test-fields-head">
+                                <strong>Sorular</strong>
+                                <button type="button" id="test-add-field" class="btn btn-ghost btn-sm">+ Soru Ekle</button>
+                            </div>
+                            <div id="test-fields-builder"></div>
+                        </div>
+                        <label class="blog-published-label"><input type="checkbox" id="test-published" checked> Yayınla (sitede görünsün)</label>
+                        <div class="blog-form-actions">
+                            <button type="button" id="tests-cancel-btn" class="btn btn-ghost">İptal</button>
+                            <button type="submit" id="test-save-btn" class="btn btn-primary">Kaydet</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- Certificates -->
+        <section id="panel-certificates" class="panel">
+            <div class="placeholder-card">
+                <span>🏆</span>
+                <h3>Sertifikalar</h3>
+                <p>Sertifika yükleme ve yönetme — <strong>Adım 4</strong>'te eklenecek.</p>
+            </div>
+        </section>
+
+        <!-- Messages -->
+        <section id="panel-messages" class="panel">
+            <div class="placeholder-card">
+                <span>📬</span>
+                <h3>Gelen Mesajlar</h3>
+                <p>İletişim formundan gelen mesajlar burada listelenecek — <strong>Adım 5</strong>'te eklenecek.</p>
+            </div>
+        </section>
+
+        <!-- Profile -->
+        <section id="panel-profile" class="panel">
+            <div class="placeholder-card">
+                <span>👤</span>
+                <h3>Profil Düzenleme</h3>
+                <p>Site profil bilgilerini güncelleme — <strong>Adım 6</strong>'da eklenecek.</p>
+            </div>
+        </section>
+    </main>
+</div>
+
+<script>
+    window.addEventListener('unhandledrejection', function (e) {
+        var el = document.getElementById('login-error');
+        if (el) {
+            el.hidden = false;
+            el.textContent = 'Hata: ' + (e.reason && e.reason.message ? e.reason.message : e.reason);
+        }
+    });
+    setTimeout(function () {
+        if (!window.__adminReady) {
+            var el = document.getElementById('login-error');
+            if (el) {
+                el.hidden = false;
+                el.textContent = 'JavaScript yüklenemedi. Live Server ile açın: admin/admin.html';
+            }
+        }
+    }, 2000);
+</script>
+<script type="module" src="admin.js"></script>
+</body>
+</html>

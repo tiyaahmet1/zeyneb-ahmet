@@ -1,0 +1,10 @@
+# Firebase gizli yapılandırma — asla paylaşmayın
+js/firebase-config.js
+
+# Ortam dosyaları
+.env
+.env.*
+
+# OS
+.DS_Store
+Thumbs.db

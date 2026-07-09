@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="tr" data-lang="tr">
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Mardin Artuklu Üniversitesi psikoloji öğrencisi Zeyneb Ahmet'in akademik ilgi alanları, yazıları ve iletişim sayfası.">
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#7b1f3b">
+    <meta property="og:title" content="Zeyneb Ahmet | Psikoloji Öğrencisi">
+    <meta property="og:description" content="Psikoloji öğrencisi Zeyneb Ahmet'in akademik çalışma alanları, blog yazıları ve iletişim kanalları.">
+    <meta property="og:type" content="website">
+
+    <title>Zeyneb Ahmet | Psikoloji Lisans Öğrencisi</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+    <div class="container">
+        <div class="logo">Zeyneb Ahmet</div>
+        <ul class="nav-menu">
+            <li><a href="#home" class="nav-link" data-i18n="nav.home">🏠 Anasayfa</a></li>
+            <li><a href="#hakkimda" class="nav-link" data-i18n="nav.about">👩 Hakkımda</a></li>
+            <li><a href="#blog" class="nav-link" data-i18n="nav.blog">📝 Blog</a></li>
+            <li><a href="#degerlendirme" class="nav-link" data-i18n="nav.assessment">🧠 Kendini Değerlendir</a></li>
+            <li><a href="#duygu-gunlugu" class="nav-link" data-i18n="nav.mood">😊 Duygu Günlüğü</a></li>
+            <li><a href="#nefes-egzersizi" class="nav-link" data-i18n="nav.breath">🌿 Nefes Egzersizi</a></li>
+            <li><a href="#kutuphane" class="nav-link" data-i18n="nav.library">📚 Psikoloji Kütüphanesi</a></li>
+            <li><a href="#hedefler" class="nav-link" data-i18n="nav.goals">🎯 Günlük Hedefler</a></li>
+            <li><a href="#iletisim" class="nav-link" data-i18n="nav.contact">📞 İletişim</a></li>
+        </ul>
+        <div class="nav-controls">
+            <select id="language-switcher" class="language-switcher" aria-label="Dil seçin" data-i18n-aria="lang.label">
+                <option value="tr">TR</option>
+                <option value="en">EN</option>
+                <option value="ar">AR</option>
+            </select>
+            <button class="theme-toggle" aria-label="Renk modunu değiştir">🌙</button>
+        </div>
+        <div class="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </div>
+</nav>
+
+<main>
+<!-- HERO SECTION -->
+<section id="home" class="hero">
+    <div class="container">
+        <div class="hero-content">
+            <h1 data-i18n="hero.title">Merhaba, Psikolog Adayı Zeyneb Ahmet</h1>
+            <p data-i18n="hero.subtitle">Mardin Artuklu Üniversitesi Psikoloji Bölümü 4. sınıf öğrencisi olarak gençlik ve yetişkinlere yönelik güvenilir destek sağlıyorum.</p>
+            <a href="#iletisim" class="btn btn-primary" data-i18n="hero.cta">İletişime Geç</a>
+        </div>
+    </div>
+</section>
+
+<!-- HAKKIMDA SECTION -->
+<section id="hakkimda" class="hakkimda">
+    <div class="container">
+        <h2 data-i18n="about.title">Hakkımda</h2>
+        <div class="hakkimda-content">
+            <div class="hakkimda-image">
+                <img src="images/profile.png" alt="Zeyneb Ahmet" loading="lazy" decoding="async">
+            </div>
+            <div class="hakkimda-text">
+                <p data-i18n="about.p1">Mardin Artuklu Üniversitesi Psikoloji Bölümü'nde lisans eğitimimi sürdürmekteyim. Dördüncü sınıf öğrencisi olarak, ruh sağlığı konularında bilgi ve destek sunmaktan mutluluk duyuyorum.</p>
+                <p data-i18n="about.p2">Empati, dinleme becerisi ve profesyonellik temelinde hizmet vermeyi ilke edinmişim. İnsanların yaşadıkları zorluklar karşısında onlara destek olmayı amaçlamaktayım.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+
+<!-- BLOG SECTION -->
+<section id="blog" class="blog section--soft">
+    <div class="container">
+        <div class="section-title" data-i18n="blog.title">Bilgi Yazıları</div>
+        <div class="blog-grid" id="blog-grid"></div>
+
+        <article id="blog-details" class="blog-details" aria-live="polite">
+            <div class="blog-detail-header">
+                <h3 class="blog-detail-title"></h3>
+                <p class="blog-detail-meta"></p>
+            </div>
+            <div class="blog-detail-body"></div>
+            <a href="#iletisim" class="btn btn-primary" data-i18n="blog.contactCta">Daha Fazla Bilgi İçin İletişime Geç</a>
+        </article>
+    </div>
+</section>
+
+<!-- DEĞERLENDİRME SECTION -->
+<section id="degerlendirme" class="degerlendirme section--white">
+    <div class="container">
+        <div class="section-title" data-i18n="assessment.title">Kendini Değerlendir</div>
+        <p class="section-note" data-i18n="assessment.note">Bu değerlendirmeler yalnızca bilgilendirme ve öz farkındalık amacı taşır. Tanı koymaz veya profesyonel psikolojik değerlendirmenin yerine geçmez.</p>
+        <div class="degerlendirme-top">
+            <aside class="module-list" id="module-list"></aside>
+
+            <div class="module-card">
+                <div class="module-header">
+                    <h3 id="module-title">Uyku Alışkanlığı Testi</h3>
+                    <p id="module-desc">Günde kaç saat uyuduğunuz ve uyku kaliteniz hakkında kısa bir değerlendirme.</p>
+                </div>
+                <form id="module-form" class="module-form">
+                    <div id="module-fields" class="module-fields"></div>
+                    <button type="submit" class="btn btn-primary" data-i18n="assessment.evaluate">Değerlendir</button>
+                </form>
+                <div id="module-result" class="module-result"></div>
+            </div>
+        </div>
+
+        <div class="degerlendirme-widgets">
+            <section class="widget daily-tip">
+                <h3 data-i18n="assessment.tipTitle">Günün Tavsiyesi</h3>
+                <p id="daily-tip-text">🌿 Bugün 10 dakika telefonsuz yürüyüş yapmayı deneyin.</p>
+                <button id="refresh-tip" class="btn btn-secondary" data-i18n="assessment.tipButton">Yeni Tavsiye</button>
+            </section>
+
+            <section class="widget sound-panel">
+                <h3 data-i18n="assessment.soundTitle">Rahatlatıcı Sesler</h3>
+                <div class="sound-buttons">
+                    <button class="sound-btn" data-sound="rain" data-i18n="assessment.sound.rain">🌧️ Yağmur</button>
+                    <button class="sound-btn" data-sound="sea" data-i18n="assessment.sound.sea">🌊 Deniz</button>
+                    <button class="sound-btn" data-sound="fire" data-i18n="assessment.sound.fire">🔥 Şömine</button>
+                    <button class="sound-btn" data-sound="forest" data-i18n="assessment.sound.forest">🍃 Orman</button>
+                    <button class="sound-btn" data-sound="piano" data-i18n="assessment.sound.piano">🎹 Piyano</button>
+                    <button class="sound-btn" data-sound="bowl" data-i18n="assessment.sound.bowl">🧘 Şifa Kasesi</button>
+                </div>
+                <p class="sound-note" data-i18n="assessment.soundNote">Aşağıdaki düğmeler dengeleyici bir ortam sesi oluşturur.</p>
+            </section>
+        </div>
+
+        <div class="degerlendirme-bottom-grid">
+            <section class="widget journal-panel">
+                <h3 data-i18n="assessment.journalTitle">Günlük Yaz</h3>
+                <p id="journal-date-label" style="font-size: 0.9rem; color: var(--brand-soft); font-weight: 600; margin-bottom: 0.5rem;"></p>
+                <p data-i18n="assessment.journalPrompt">Bugün seni en çok ne mutlu etti?</p>
+                <textarea id="journal-entry" rows="5" placeholder="Düşüncelerini buraya yaz..." aria-label="Günlük yaz" data-i18n-placeholder="assessment.journalPlaceholder"></textarea>
+                <button id="journal-save" class="btn btn-primary" data-i18n="assessment.journalSave">Kaydet</button>
+                <div class="journal-message" id="journal-message"></div>
+            </section>
+        </div>
+
+        <div class="ethical-note">
+            <strong data-i18n="assessment.ethicsTitle">Etik Uyarı:</strong> <span data-i18n="assessment.ethicsText">Bu değerlendirmeler yalnızca bilgilendirme ve öz farkındalık amacı taşır. Tanı koymaz veya profesyonel psikolojik değerlendirmenin yerine geçmez. Eğer yaşadığınız belirtiler günlük yaşamınızı belirgin şekilde etkiliyorsa, bir ruh sağlığı uzmanına başvurmanız önerilir.</span>
+        </div>
+    </div>
+</section>
+
+<!-- DUYGU GÜNLÜĞÜ SECTION -->
+<section id="duygu-gunlugu" class="duygu-gunlugu section--soft">
+    <div class="container">
+        <div class="section-title" data-i18n="mood.title">Duygu Günlüğü</div>
+        <p class="section-note" data-i18n="mood.note">Günlük ruh halinizi seçin ve ay boyunca takip edin. Bu, duygularınıza daha iyi tanı getirebilir.</p>
+        <div class="mood-section">
+            <div class="mood-calendar" id="mood-calendar"></div>
+            <div class="mood-actions">
+                <button class="mood-btn" data-mood="great" data-i18n="mood.great">😀 Harika</button>
+                <button class="mood-btn" data-mood="good" data-i18n="mood.good">🙂 İyi</button>
+                <button class="mood-btn" data-mood="okay" data-i18n="mood.okay">😐 Normal</button>
+                <button class="mood-btn" data-mood="sad" data-i18n="mood.sad">🙁 Üzgün</button>
+                <button class="mood-btn" data-mood="bad" data-i18n="mood.bad">😢 Kötü</button>
+            </div>
+            <div class="mood-summary" id="mood-summary"></div>
+        </div>
+    </div>
+</section>
+
+<!-- NEFES EGZERSİZİ SECTION -->
+<section id="nefes-egzersizi" class="nefes-egzersizi section--white">
+    <div class="container">
+        <div class="section-title" data-i18n="breath.title">Nefes Egzersizi</div>
+        <p class="section-note" data-i18n="breath.note">Stres ve kaygıyı azaltmak için bilimsel olarak kanıtlanmış nefes tekniğini kullanın.</p>
+        <div class="breath-container">
+            <div class="breath-content">
+                <h3 data-i18n="breath.techniqueTitle">4-4-6 Nefes Tekniği</h3>
+                <p data-i18n="breath.techniqueText">Bu teknik sinir sistemini sakinleştirmeye yardımcı olur. Düzenli olarak uygulandığında uyku kalitesini ve odaklanmayı artırır.</p>
+                <div class="breath-circle" id="breath-circle">
+                    <span id="breath-label" data-i18n="breath.inhale">Nefes Al</span>
+                    <span id="breath-timer">4</span>s
+                </div>
+                <div class="breath-controls">
+                    <button id="breath-start" class="btn btn-primary" data-i18n="breath.start">Başlat</button>
+                    <button id="breath-reset" class="btn btn-secondary" data-i18n="breath.reset">Sıfırla</button>
+                </div>
+                <div class="breath-speed-control">
+                    <label for="breath-speed" class="breath-speed-label">
+                        <span data-i18n="breath.tempo">Tempo:</span>
+                        <span id="breath-speed-label">100%</span>
+                    </label>
+                    <input id="breath-speed" type="range" min="50" max="150" value="100" step="5" aria-valuemin="50" aria-valuemax="150" aria-valuenow="100">
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- PSİKOLOJİ KÜTÜPHANESI SECTION -->
+<section id="kutuphane" class="kutuphane section--soft">
+    <div class="container">
+        <div class="section-title" data-i18n="library.title">Psikoloji Kütüphanesi</div>
+        <p class="section-note" data-i18n="library.note">Ruh sağlığı ve gelişimsel psikoloji konusunda güvenilir kaynak ve kitaplar.</p>
+        <div class="library-grid">
+            <div class="library-card">
+                <h3>📖 Düşüncelerinize Hakim Olun</h3>
+                <p><strong>Yazar:</strong> Albert Ellis</p>
+                <p>Bilişsel davranış terapisinin temellerini anlatan klasik bir eser. Duygularınızı yönetmek için düşünce kalıplarınızı değiştirmeyi öğrenin.</p>
+                <span class="tag">Öz Yardım</span> <span class="tag">Terapi</span>
+            </div>
+            <div class="library-card">
+                <h3>🧠 Mindfulness: Buradaki Anı Yaşamak</h3>
+                <p><strong>Yazar:</strong> Jon Kabat-Zinn</p>
+                <p>Farkındalık meditasyonu ve present moment awareness hakkında pratik rehber. Günlük stres ve kaygıyı azaltmak için etkili teknikler.</p>
+                <span class="tag">Meditasyon</span> <span class="tag">Mindfulness</span>
+            </div>
+            <div class="library-card">
+                <h3>❤️ İlişkilerde Güvenli Bağlanma</h3>
+                <p><strong>Yazar:</strong> Amir Levine</p>
+                <p>Bağlanma teorisi ve ilişkilerdeki güvenli bağlanmanın önemini açıklayan kapsamlı bir çalışma. Sağlıklı ilişkiler için temel bilgiler.</p>
+                <span class="tag">İlişkiler</span> <span class="tag">Bağlanma</span>
+            </div>
+            <div class="library-card">
+                <h3>🎯 Pozitif Psikoloji Rehberi</h3>
+                <p><strong>Yazar:</strong> Martin Seligman</p>
+                <p>Mutluluk ve başarının bilimsel esaslarını anlatan eser. Güçlü yönlerinizi tanıyın ve geliştirin.</p>
+                <span class="tag">Pozitif Psikoloji</span> <span class="tag">Gelişim</span>
+            </div>
+            <div class="library-card">
+                <h3>👶 Çocuk Gelişimi Temelleri</h3>
+                <p><strong>Yazar:</strong> Jean Piaget</p>
+                <p>Çocukların bilişsel gelişimini anlamak için temel kaynaklar. Yaş dönemlerine göre gelişimsel özellikler.</p>
+                <span class="tag">Çocuk Psikolojisi</span> <span class="tag">Gelişim</span>
+            </div>
+            <div class="library-card">
+                <h3>🌱 Travma ve İyileşme</h3>
+                <p><strong>Yazar:</strong> Bessel van der Kolk</p>
+                <p>Travmatik deneyimlerin beyin ve vücut üzerindeki etkilerini anlayan modern kaynak. Güvenli iyileşme yolları.</p>
+                <span class="tag">Travma</span> <span class="tag">Nörobiyoloji</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- GÜNLÜK HEDEFLER SECTION -->
+<section id="hedefler" class="hedefler section--white">
+    <div class="container">
+        <div class="section-title" data-i18n="goals.title">Günlük Hedefler</div>
+        <p class="section-note" data-i18n="goals.note">Her gün küçük adımlarla ilerleme kaydedin. Hedeflerinizi belirleyin ve takip edin.</p>
+        <div class="goals-container">
+            <div class="goals-form">
+                <h3 data-i18n="goals.formTitle">Bugünün Hedefleri</h3>
+                <textarea id="goals-input" placeholder="Bugün neler başarmak istiyorsun? Örneğin:&#10;- 1 saat kitap oku&#10;- 30 dakika yürüyüş yap&#10;- 3 bardak su iç" rows="5" aria-label="Günlük hedefler" data-i18n-placeholder="goals.placeholder"></textarea>
+                <button id="goals-save" class="btn btn-primary" data-i18n="goals.save">Hedefleri Kaydet</button>
+                <div class="goals-message" id="goals-message"></div>
+            </div>
+            <div class="goals-history">
+                <h3 data-i18n="goals.historyTitle">Tamamlanan Hedefler</h3>
+                <div class="goals-progress-container">
+                    <div class="goals-progress-info">
+                        <span data-i18n="goals.progressLabel">Tamamlanma Oranı</span>
+                        <span id="goals-progress-text">0%</span>
+                    </div>
+                    <div class="goals-progress-track">
+                        <div id="goals-progress-fill" class="goals-progress-fill"></div>
+                    </div>
+                </div>
+                <div id="goals-list" class="goals-list"></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- İLETİŞİM SECTION -->
+<section id="iletisim" class="iletisim">
+    <div class="container">
+        <h2 data-i18n="contact.title">İletişim</h2>
+        <div class="iletisim-content">
+            <div class="iletisim-info">
+                <p><strong data-i18n="contact.phoneLabel">Telefon:</strong> +90 (XXX) XXX-XXXX</p>
+                <p><strong data-i18n="contact.emailLabel">Email:</strong> zeynebahmet@email.com</p>
+                <p><strong data-i18n="contact.addressLabel">Adres:</strong> Mardin, Türkiye</p>
+                <p><strong data-i18n="contact.schoolLabel">Okul:</strong> Mardin Artuklu Üniversitesi - Psikoloji Bölümü</p>
+            </div>
+            <form class="iletisim-form">
+                <input type="text" placeholder="Adınız" required data-i18n-placeholder="contact.namePlaceholder">
+                <input type="email" placeholder="Email Adresiniz" required data-i18n-placeholder="contact.emailPlaceholder">
+                <textarea placeholder="Mesajınız" rows="5" required data-i18n-placeholder="contact.messagePlaceholder"></textarea>
+                <button type="submit" class="btn btn-primary" data-i18n="contact.send">Gönder</button>
+            </form>
+        </div>
+    </div>
+</section>
+</main>
+
+<!-- FOOTER -->
+<footer class="footer">
+    <div class="container footer-grid">
+        <div class="footer-col footer-about">
+            <h3>Zeyneb Ahmet</h3>
+            <p data-i18n="footer.about">Psikoloji öğrencisi ve psikolog adayı olarak empati, güven ve bilimsel destekle hizmet veriyorum.</p>
+        </div>
+        <div class="footer-col footer-links">
+            <h4 data-i18n="footer.linksTitle">Hızlı Linkler</h4>
+            <ul>
+                <li><a href="#home">Anasayfa</a></li>
+                <li><a href="#hakkimda">Hakkımda</a></li>
+                <li><a href="#blog">Blog</a></li>
+                <li><a href="#degerlendirme">Kendini Değerlendir</a></li>
+                <li><a href="#duygu-gunlugu">Duygu Günlüğü</a></li>
+                <li><a href="#nefes-egzersizi">Nefes Egzersizi</a></li>
+                <li><a href="#kutuphane">Psikoloji Kütüphanesi</a></li>
+                <li><a href="#hedefler">Günlük Hedefler</a></li>
+            </ul>
+        </div>
+        <div class="footer-col footer-contact">
+            <h4 data-i18n="footer.contactTitle">İletişim</h4>
+            <p>Telefon: +90 (XXX) XXX-XXXX</p>
+            <p>Email: zeynebahmet@email.com</p>
+            <div class="footer-social">
+                <a href="#">LinkedIn</a>
+                <a href="#">Instagram</a>
+            </div>
+        </div>
+    </div>
+    <div class="container footer-bottom">
+        <p data-i18n="footer.copyright">&copy; 2026 Zeyneb Ahmet. Tüm hakları saklıdır.</p>
+    </div>
+</footer>
+
+<script src="script.js"></script>
+<script type="module" src="js/contact-form.js"></script>
+<script type="module" src="js/blog-public.js"></script>
+<script type="module" src="js/assessment-public.js"></script>
+
+</body>
+</html>
